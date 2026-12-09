@@ -3,14 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -22,18 +22,19 @@ class NewsFeedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: EdgeInsets.all(ScreenUtil().setWidth(10)),
+      margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
-        padding: EdgeInsets.all(ScreenUtil().setWidth(10)),
+        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ---------- Header ----------
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 const Icon(Icons.person),
-                SizedBox(width: ScreenUtil().setWidth(10)),
+                SizedBox(
+                  width: ScreenUtil().setWidth(10),
+                ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -52,7 +53,9 @@ class NewsFeedCard extends StatelessWidget {
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
+                        SizedBox(
+                          width: ScreenUtil().setWidth(3),
+                        ),
                         Icon(
                           Icons.public,
                           color: Colors.grey,
@@ -66,71 +69,75 @@ class NewsFeedCard extends StatelessWidget {
                 const Icon(Icons.more_horiz),
               ],
             ),
-
             SizedBox(height: ScreenUtil().setHeight(5)),
-
-            // ---------- Post content ----------
+            // Post Content
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-
-            // ---------- Image placeholder ----------
             hasImage == true
-                ? SizedBox(
-                    height: ScreenUtil().setHeight(300),
+                ? const SizedBox(
+                    height: 180,
                     width: double.infinity,
-                    child: const Placeholder(),
+                    child: Placeholder(),
                   )
-                : SizedBox(height: ScreenUtil().setHeight(1)),
-
-            // ---------- Like / Comment / Share ----------
+                : SizedBox(
+                    height: ScreenUtil().setHeight(1),
+                  ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 TextButton.icon(
                   onPressed: () {
-                    debugPrint('Liked');
+                    print('Liked');
                   },
-                  icon: const Icon(Icons.thumb_up, color: FB_PRIMARY),
+                  icon: const Icon(
+                    Icons.thumb_up,
+                    color: FB_DARK_PRIMARY,
+                  ),
                   label: CustomText(
                     text: numOfLikes.toString(),
                     fontSize: ScreenUtil().setSp(12),
-                    color: FB_PRIMARY,
+                    color: FB_DARK_PRIMARY,
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(Icons.comment, color: FB_PRIMARY),
+                  icon: const Icon(
+                    Icons.comment,
+                    color: FB_DARK_PRIMARY,
+                  ),
                   label: CustomText(
                     text: 'Comment',
                     fontSize: ScreenUtil().setSp(12),
-                    color: FB_PRIMARY,
+                    color: FB_DARK_PRIMARY,
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(Icons.redo, color: FB_PRIMARY),
+                  icon: const Icon(
+                    Icons.redo,
+                    color: FB_DARK_PRIMARY,
+                  ),
                   label: CustomText(
                     text: 'Share',
                     fontSize: ScreenUtil().setSp(12),
-                    color: FB_PRIMARY,
+                    color: FB_DARK_PRIMARY,
                   ),
                 ),
               ],
             ),
-
-            // ---------- Comment box ----------
             Row(
               children: [
                 const Icon(Icons.person),
-                SizedBox(width: ScreenUtil().setWidth(10)),
+                SizedBox(
+                  width: ScreenUtil().setWidth(10),
+                ),
                 Expanded(
                   child: Container(
-                    padding: EdgeInsets.fromLTRB(
-                        ScreenUtil().setSp(10), 0, 0, 0),
+                    padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
                     alignment: Alignment.centerLeft,
                     height: ScreenUtil().setHeight(25),
                     decoration: BoxDecoration(
@@ -141,14 +148,16 @@ class NewsFeedCard extends StatelessWidget {
                     ),
                     child: CustomText(
                       text: 'Write a comment...',
-                      fontSize: ScreenUtil().setSp(12),
+                      fontSize: ScreenUtil().setSp(11),
                       color: Colors.grey,
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: ScreenUtil().setHeight(10)),
+            SizedBox(
+              height: ScreenUtil().setHeight(10),
+            ),
             CustomText(
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
