@@ -2,8 +2,16 @@
 
 import 'package:flutter/material.dart';
 
+<<<<<<< HEAD
 const Color FB_PRIMARY = Color(0xFF0167f8);
 const Color FB_SECONDARY = Color(0xFF003bb3);
 const Color FB_DARK_PRIMARY = Color(0xFF021452);
 const Color FB_LIGHT_PRIMARY = Color(0xFF74b7fb);
 const Color FB_TEXT_COLOR_WHITE = Color(0xFFe0f0fd);
+=======
+const Color FB_PRIMARY = Color(0xFF0167F8);
+const Color FB_SECONDARY = Color(0xFFF0F3FB);
+const Color FB_DARK_PRIMARY = Color(0xFF021452);
+const Color FB_LIGHT_PRIMARY = Color(0xFF74B7FB);
+const Color FB_TEXT_COLOR_WHITE = Color(0xFFEEF0FD);
+>>>>>>> 7b76812 (Initial Flutter commit)

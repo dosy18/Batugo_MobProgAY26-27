@@ -1,4 +1,5 @@
 include: package:flutter_lints/flutter.yaml
+<<<<<<< HEAD
 
 analyzer:
   exclude:
@@ -9,3 +10,5 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+=======
+>>>>>>> 7b76812 (Initial Flutter commit)

@@ -4,13 +4,20 @@ publish_to: 'none'
 version: 0.1.0+1
 
 environment:
+<<<<<<< HEAD
   sdk: ^3.14.0
+=======
+  sdk: ^3.12.2
+>>>>>>> 7b76812 (Initial Flutter commit)
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_screenutil: ^5.9.3
+<<<<<<< HEAD
   material_ui: ^1.1.0
+=======
+>>>>>>> 7b76812 (Initial Flutter commit)
 
 dev_dependencies:
   flutter_test:
@@ -19,3 +26,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7b76812 (Initial Flutter commit)

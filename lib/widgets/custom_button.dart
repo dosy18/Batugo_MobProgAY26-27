@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+<<<<<<< HEAD
 import '../constants.dart';
 import 'custom_text.dart';
 
@@ -9,6 +10,18 @@ class CustomButton extends StatefulWidget {
   late VoidCallback onPressed;
 
   CustomButton({
+=======
+import '../widgets/custom_text.dart';
+
+class CustomButton extends StatefulWidget {
+  final String buttonType;
+  final String buttonName;
+  final Color fontColor;
+  final Color outlineColor;
+  final VoidCallback onPressed;
+
+  const CustomButton({
+>>>>>>> 7b76812 (Initial Flutter commit)
     super.key,
     this.buttonType = 'elevated',
     required this.buttonName,
@@ -16,7 +29,10 @@ class CustomButton extends StatefulWidget {
     required this.onPressed,
     this.outlineColor = Colors.black,
   });
+<<<<<<< HEAD
 
+=======
+>>>>>>> 7b76812 (Initial Flutter commit)
   @override
   State<CustomButton> createState() => _CustomButtonState();
 }
@@ -24,8 +40,13 @@ class CustomButton extends StatefulWidget {
 class _CustomButtonState extends State<CustomButton> {
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     widget.buttonType = widget.buttonType.toLowerCase();
     if (widget.buttonType == 'outlined') {
+=======
+    final buttonType = widget.buttonType.toLowerCase();
+    if (buttonType == 'outlined') {
+>>>>>>> 7b76812 (Initial Flutter commit)
       return OutlinedButton(
         onPressed: widget.onPressed,
         style: OutlinedButton.styleFrom(
@@ -66,7 +87,10 @@ class _CustomButtonState extends State<CustomButton> {
       return ElevatedButton(
         onPressed: widget.onPressed,
         style: ElevatedButton.styleFrom(
+<<<<<<< HEAD
           backgroundColor: FB_TEXT_COLOR_WHITE,
+=======
+>>>>>>> 7b76812 (Initial Flutter commit)
           padding: EdgeInsets.symmetric(
             horizontal: ScreenUtil().setWidth(30),
             vertical: ScreenUtil().setHeight(10),
@@ -83,4 +107,8 @@ class _CustomButtonState extends State<CustomButton> {
       );
     }
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 7b76812 (Initial Flutter commit)
